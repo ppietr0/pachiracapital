@@ -85,17 +85,26 @@
   if (!reduce) {
     const spin = document.querySelectorAll("[data-spin]");
     let ticking = false;
+    const applySpin = () => {
+      const vh = window.innerHeight;
+      spin.forEach((el) => {
+        const sp = parseFloat(el.dataset.spin) || 0.02;
+        const r = el.getBoundingClientRect();
+        const center = r.top + r.height / 2;
+        // progress: 0 when the element is centered in the viewport (upright),
+        // -1..1 as it travels across — so it stands straight, then rotates as it passes.
+        let progress = (center - vh / 2) / vh;
+        progress = Math.max(-1, Math.min(1, progress));
+        const deg = progress * sp * 1000;
+        el.style.transform = (el.dataset.base || "") + ` rotate(${deg}deg)`;
+      });
+    };
+    applySpin();
     window.addEventListener("scroll", () => {
       if (ticking) return; ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        spin.forEach((el) => {
-          const sp = parseFloat(el.dataset.spin) || 0.02;
-          el.style.transform = (el.dataset.base || "") + ` rotate(${y * sp}deg)`;
-        });
-        ticking = false;
-      });
+      requestAnimationFrame(() => { applySpin(); ticking = false; });
     }, { passive: true });
+    window.addEventListener("resize", applySpin, { passive: true });
   }
 
   /* ---------- marquee (seamless) ---------- */

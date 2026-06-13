@@ -335,6 +335,10 @@ html.js [data-reveal]:not(.in) { opacity: 0; transform: translateY(40px); }
 .vision-text .sec-title { margin-bottom: 1.8rem; }
 .vision-text p { color: var(--cream-dim); font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.75; max-width: 52ch; }
 .vision-text p + p { margin-top: 1.3rem; }
+.inline-link { color: var(--gold); position: relative; white-space: nowrap; transition: color .3s; }
+.inline-link::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--gold); opacity: 0.45; transition: opacity .3s; }
+.inline-link:hover { color: var(--gold-bright); }
+.inline-link:hover::after { opacity: 1; }
 .vision-note {
   margin-top: 2.2rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
   color: var(--cream-faint); border-left: 1px solid var(--gold); padding-left: 1rem; max-width: 46ch; line-height: 1.7; text-transform: uppercase;
